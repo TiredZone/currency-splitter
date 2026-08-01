@@ -1,0 +1,572 @@
+/*
+ * Built for a phone held in one hand at a counter: large numerals, high
+ * contrast for sunlight, and nothing interactive smaller than a thumb.
+ */
+
+:root {
+  --bg: #0d1117;
+  --surface: #161b22;
+  --surface-raised: #1c2430;
+  --line: #2a3441;
+  --text: #e8edf3;
+  --text-dim: #8b98a8;
+  --usd: #4ade80;
+  --lbp: #f0b429;
+  --warn: #fb7185;
+  --accent: #60a5fa;
+
+  --radius: 14px;
+  --tap: 48px;
+
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-size: 16px;
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: contain;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+input {
+  font: inherit;
+  color: inherit;
+}
+
+.app {
+  max-width: 32rem;
+  margin: 0 auto;
+  padding: max(0.75rem, env(safe-area-inset-top)) 0.75rem
+    max(1.5rem, env(safe-area-inset-bottom));
+}
+
+.app__main {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+/* ---------- rate ---------- */
+
+.rate-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  min-height: 40px;
+  margin-bottom: 0.75rem;
+  padding: 0.4rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  text-align: left;
+}
+
+.rate-bar__label,
+.rate-bar__unit {
+  color: var(--text-dim);
+  font-size: 0.8125rem;
+}
+
+.rate-bar__label {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.6875rem;
+}
+
+.rate-bar__value {
+  font-variant-numeric: tabular-nums;
+  font-weight: 650;
+}
+
+.rate-bar__edit {
+  margin-left: auto;
+  color: var(--accent);
+  font-size: 0.8125rem;
+}
+
+.rate-bar__input {
+  flex: 1 1 0;
+  width: 100%;
+  min-width: 0;
+  padding: 0.15rem 0.4rem;
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  background: var(--bg);
+  font-variant-numeric: tabular-nums;
+  font-weight: 650;
+}
+
+.rate-bar__reset {
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  background: var(--surface-raised);
+  color: var(--text-dim);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- inputs ---------- */
+
+.inputs {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.inputs__bill {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.6rem;
+}
+
+.inputs__bill .field {
+  flex: 1 1 auto;
+}
+
+.inputs__bill .toggle {
+  flex: 0 0 auto;
+}
+
+.inputs__legend {
+  margin: 0.2rem 0 0;
+  color: var(--text-dim);
+  font-size: 0.6875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/*
+ * minmax(0, 1fr), not 1fr: grid tracks default to a min size of auto, which
+ * refuses to shrink below the content's intrinsic width and bursts the card.
+ * The same reasoning drives min-width: 0 on every nested flex/grid child below.
+ */
+.inputs__paid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0.6rem;
+}
+
+.field {
+  min-width: 0;
+}
+
+.field__label {
+  display: block;
+  margin-bottom: 0.25rem;
+  color: var(--text-dim);
+  font-size: 0.6875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.field__control {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+}
+
+.field--invalid .field__control {
+  border-color: var(--warn);
+}
+
+.field__input {
+  flex: 1 1 0;
+  width: 100%;
+  min-width: 0;
+  min-height: var(--tap);
+  padding: 0 0.7rem;
+  border: none;
+  outline: none;
+  background: none;
+  font-size: 1.375rem;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+.field__input::placeholder {
+  color: #46525f;
+  font-weight: 500;
+}
+
+.field__suffix {
+  flex: 0 0 auto;
+  padding-right: 0.7rem;
+  color: var(--text-dim);
+  font-size: 0.9375rem;
+}
+
+.toggle {
+  display: flex;
+  flex: 0 0 auto;
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+}
+
+.toggle__btn {
+  min-width: 3.25rem;
+  min-height: calc(var(--tap) - 8px);
+  border-radius: 8px;
+  color: var(--text-dim);
+  font-size: 0.8125rem;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+}
+
+.toggle__btn--on {
+  background: var(--surface-raised);
+  color: var(--text);
+}
+
+/* ---------- headline ---------- */
+
+.headline {
+  padding: 1rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: linear-gradient(180deg, var(--surface-raised), var(--surface));
+  text-align: center;
+}
+
+.headline__label {
+  margin: 0;
+  color: var(--text-dim);
+  font-size: 0.6875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.headline__primary {
+  margin: 0.3rem 0 0.15rem;
+  font-size: clamp(2.25rem, 12vw, 3rem);
+  font-weight: 750;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.headline__secondary {
+  margin: 0;
+  color: var(--text-dim);
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.headline--idle .headline__primary {
+  color: #3a4553;
+}
+
+.headline--owed .headline__primary {
+  color: var(--warn);
+}
+
+.headline--exact .headline__primary {
+  font-size: clamp(1.75rem, 9vw, 2.25rem);
+  color: var(--usd);
+}
+
+/* ---------- split ---------- */
+
+.split {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.split__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.split__title {
+  margin: 0;
+  color: var(--text-dim);
+  font-size: 0.6875rem;
+  font-weight: 650;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.split__amount {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+}
+
+.split__side:first-of-type .split__amount {
+  color: var(--usd);
+}
+
+.split__side:nth-of-type(2) .split__amount {
+  color: var(--lbp);
+}
+
+.stepper {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) minmax(0, 1.6fr) repeat(2, minmax(0, 1fr));
+  gap: 0.35rem;
+  margin-bottom: 0.6rem;
+}
+
+.stepper__btn {
+  min-height: var(--tap);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface-raised);
+  font-size: 1rem;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+.stepper__btn:active:not(:disabled) {
+  background: var(--line);
+}
+
+.stepper__btn:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.stepper__value {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--usd);
+  font-size: 1.25rem;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+}
+
+.note-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.note-list--empty {
+  color: #46525f;
+  font-size: 0.875rem;
+  font-style: italic;
+}
+
+.note-list__item {
+  display: flex;
+  align-items: baseline;
+  gap: 0.2rem;
+  padding: 0.3rem 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+  font-variant-numeric: tabular-nums;
+}
+
+.note-list__note {
+  font-weight: 700;
+}
+
+.note-list--usd .note-list__note {
+  color: var(--usd);
+}
+
+.note-list--lbp .note-list__note {
+  color: var(--lbp);
+}
+
+.note-list__count {
+  color: var(--text-dim);
+  font-size: 0.875rem;
+}
+
+.kept {
+  margin: 0;
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--line);
+  color: var(--text-dim);
+  font-size: 0.875rem;
+}
+
+.kept--clean {
+  color: var(--usd);
+}
+
+.kept--warn {
+  color: var(--warn);
+}
+
+.alt {
+  padding: 0.7rem;
+  border: 1px dashed var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+}
+
+.alt__title {
+  margin: 0 0 0.25rem;
+  color: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 650;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.alt__body {
+  margin: 0 0 0.5rem;
+  color: var(--text-dim);
+  font-size: 0.875rem;
+}
+
+.split__best {
+  min-height: var(--tap);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface-raised);
+  color: var(--accent);
+  font-size: 0.9375rem;
+  font-weight: 650;
+}
+
+/* ---------- drawer ---------- */
+
+.drawer {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.drawer__header {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.2rem;
+}
+
+.drawer__title {
+  margin: 0;
+  color: var(--text-dim);
+  font-size: 0.6875rem;
+  font-weight: 650;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.drawer__hint {
+  margin: 0;
+  color: #56626f;
+  font-size: 0.75rem;
+}
+
+.drawer__reset {
+  margin-left: auto;
+  color: var(--accent);
+  font-size: 0.8125rem;
+}
+
+/*
+ * auto-fit rather than wrapping flex: a flex chip that wraps onto its own line
+ * stretches to the full width and reads like a different kind of control. Equal
+ * grid columns keep every note the same size however many fit per row.
+ */
+.drawer__row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(3rem, 1fr));
+  gap: 0.35rem;
+}
+
+.chip {
+  min-height: var(--tap);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface-raised);
+  font-size: 0.9375rem;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+.chip--off {
+  background: transparent;
+  border-style: dashed;
+  color: #46525f;
+  text-decoration: line-through;
+}
+
+/* ---------- clear ---------- */
+
+.clear {
+  min-height: 52px;
+  margin-top: 0.25rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text-dim);
+  font-size: 1rem;
+  font-weight: 650;
+  letter-spacing: 0.02em;
+}
+
+.clear:active {
+  background: var(--surface-raised);
+  color: var(--text);
+}
+
+/* ---------- focus ---------- */
+
+:where(button, input):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .stepper__btn,
+  .chip,
+  .clear {
+    transition: background-color 120ms ease, color 120ms ease;
+  }
+}

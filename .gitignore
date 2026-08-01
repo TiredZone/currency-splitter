@@ -1,0 +1,10 @@
+node_modules/
+dist/
+
+# Rasterised from icons/*.svg by scripts/generate-icons.mjs
+public/*.png
+
+dev-dist/
+.vercel/
+*.local
+.DS_Store
